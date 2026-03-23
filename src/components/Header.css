@@ -1,0 +1,229 @@
+/* ==========================================
+   Header Component Styles
+   ========================================== */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 48px;
+  height: 72px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  transition: box-shadow 0.3s ease;
+}
+
+.header:hover {
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+}
+
+/* Logo */
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.header__logo-icon {
+  width: 28px;
+  height: 28px;
+  color: #6c5ce7;
+}
+
+.header__logo-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+/* Navigation */
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header__nav-link {
+  background: none;
+  border: none;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #636e72;
+  padding: 8px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  position: relative;
+}
+
+.header__nav-link:hover {
+  color: #6c5ce7;
+  background: rgba(108, 92, 231, 0.08);
+}
+
+.header__nav-link--active {
+  color: #6c5ce7;
+  background: rgba(108, 92, 231, 0.1);
+}
+
+/* Cart link specific */
+.header__nav-link--cart {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: relative;
+}
+
+.header__cart-icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Cart badge */
+.header__cart-badge {
+  position: absolute;
+  top: 0;
+  right: 6px;
+  background: linear-gradient(135deg, #e17055, #d63031);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: badgePop 0.3s ease;
+}
+
+@keyframes badgePop {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Hamburger menu button — hidden on desktop */
+.header__menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  cursor: pointer;
+  color: #2d3436;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.header__menu-btn:hover {
+  background: rgba(108, 92, 231, 0.08);
+  color: #6c5ce7;
+}
+
+/* ==========================================
+   Responsive — Tablet (≤ 768px)
+   ========================================== */
+@media (max-width: 768px) {
+  .header {
+    padding: 0 20px;
+    height: 64px;
+  }
+
+  .header__logo-text {
+    font-size: 1.25rem;
+  }
+
+  .header__logo-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Show hamburger button */
+  .header__menu-btn {
+    display: flex;
+  }
+
+  /* Make nav a mobile overlay */
+  .header__nav {
+    position: fixed;
+    top: 64px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 40px;
+    gap: 8px;
+    z-index: 150;
+    transform: translateY(-120%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .header__nav--open {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .header__nav-link {
+    font-size: 1.1rem;
+    padding: 14px 32px;
+    width: 80%;
+    text-align: center;
+    border-radius: 14px;
+  }
+
+  .header__nav-link--cart {
+    justify-content: center;
+  }
+
+  .header__cart-badge {
+    top: 8px;
+    right: calc(10% + 8px);
+  }
+}
+
+/* ==========================================
+   Responsive — Small phone (≤ 480px)
+   ========================================== */
+@media (max-width: 480px) {
+  .header {
+    padding: 0 16px;
+    height: 56px;
+  }
+
+  .header__logo-text {
+    font-size: 1.1rem;
+  }
+
+  .header__nav {
+    top: 56px;
+  }
+}

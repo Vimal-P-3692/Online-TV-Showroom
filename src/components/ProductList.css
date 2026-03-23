@@ -1,0 +1,97 @@
+/* ==========================================
+   ProductList Component Styles
+   ========================================== */
+
+.product-list {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 48px 48px 80px;
+}
+
+/* Section header */
+.product-list__header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.product-list__title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #2d3436;
+  margin: 0 0 12px 0;
+}
+
+.product-list__title-accent {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.product-list__subtitle {
+  font-size: 1rem;
+  color: #a0a5aa;
+  margin: 0;
+  font-weight: 400;
+}
+
+/* Grid layout for product cards */
+.product-list__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 28px;
+}
+
+/* ==========================================
+   Responsive — Large tablet (≤ 1024px)
+   ========================================== */
+@media (max-width: 1024px) {
+  .product-list__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+/* ==========================================
+   Responsive — Tablet (≤ 768px)
+   ========================================== */
+@media (max-width: 768px) {
+  .product-list {
+    padding: 32px 20px 60px;
+  }
+
+  .product-list__header {
+    margin-bottom: 32px;
+  }
+
+  .product-list__title {
+    font-size: 1.6rem;
+  }
+
+  .product-list__subtitle {
+    font-size: 0.9rem;
+  }
+
+  .product-list__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+/* ==========================================
+   Responsive — Small phone (≤ 480px)
+   ========================================== */
+@media (max-width: 480px) {
+  .product-list {
+    padding: 24px 16px 48px;
+  }
+
+  .product-list__title {
+    font-size: 1.4rem;
+  }
+
+  .product-list__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}

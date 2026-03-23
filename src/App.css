@@ -1,0 +1,43 @@
+/* ==========================================
+   App-level Styles
+   ========================================== */
+
+/* Main content area below the header */
+.app__main {
+  flex: 1;
+}
+
+/* Footer */
+.app__footer {
+  text-align: center;
+  padding: 32px 48px;
+  background: #fff;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  color: #b2bec3;
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.app__footer-brand {
+  color: #6c5ce7;
+  font-weight: 600;
+}
+
+/* ==========================================
+   Responsive — Tablet (≤ 768px)
+   ========================================== */
+@media (max-width: 768px) {
+  .app__footer {
+    padding: 24px 20px;
+    font-size: 0.8rem;
+  }
+}
+
+/* ==========================================
+   Responsive — Small phone (≤ 480px)
+   ========================================== */
+@media (max-width: 480px) {
+  .app__footer {
+    padding: 20px 16px;
+  }
+}
